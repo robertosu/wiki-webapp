@@ -39,7 +39,7 @@ const NewArticle = ({ categories, onNewCategory }) => {
     e.preventDefault();
     const category = categoryChoice === 'existing' ? selectedCategory : newCategory;
     try {
-      await axios.post('http://localhost:8080/api/articles', { title, category, paragraphs });
+      await axios.post('https://nightcore.cl/api/articles', { title, category, paragraphs });
       if (categoryChoice === 'new' && onNewCategory) {
         onNewCategory(newCategory);
       }

@@ -1,38 +1,31 @@
-.App {
-  text-align: center;
+/* Estilos globales */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Roboto', sans-serif;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* Estilos para los botones */
+.MuiButton-root {
+  text-transform: none;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+/* Asegura que todos los botones tengan el mismo color de fondo */
+.MuiButton-contained {
+  background-color: #6c008d !important;
+  color: white !important;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+.MuiButton-contained:hover {
+  background-color: #6c008d !important;
 }
 
-.App-link {
-  color: #61dafb;
+/* Estilos para el modo oscuro */
+.dark-mode .MuiButton-contained {
+  background-color: rgb(164, 66, 245) !important;
+  color: #121212 !important;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.dark-mode .MuiButton-contained:hover {
+  background-color: rgb(164, 66, 245) !important;
 }

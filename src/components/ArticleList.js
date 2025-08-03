@@ -1,30 +1,19 @@
-import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import React from 'react';
+import { Typography, Card, CardContent } from '@mui/material';
 
-const ArticleList = () => {
-  const [articles, setArticles] = useState([]);
-
-  useEffect(() => {
-    const fetchArticles = async () => {
-      try {
-        const response = await axios.get('http://localhost:8080/api/articles');
-        setArticles(response.data);
-      } catch (error) {
-        console.error('Error fetching articles:', error);
-      }
-    };
-
-    fetchArticles();
-  }, []);
-
+const ArticleList = ({ articles }) => {
   return (
     <div>
-      <h2>Articles</h2>
+      <Typography variant="h4" gutterBottom>
+        Articles
+      </Typography>
       {articles.map(article => (
-        <div key={article.id}>
-          <h3>{article.title}</h3>
-          <p>{article.content}</p>
-        </div>
+        <Card key={article.id} sx={{ marginBottom: 2 }}>
+          <CardContent>
+            <Typography variant="h5">{article.title}</Typography>
+            <Typography variant="body2">{article.content}</Typography>
+          </CardContent>
+        </Card>
       ))}
     </div>
   );
